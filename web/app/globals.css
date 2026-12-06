@@ -453,7 +453,8 @@ button.ycal-day:disabled { cursor: default; }
 .sketch-pin { position: relative; }
 .sketch-dot { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid #fffdf8; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
 .sketch-dot.home { background: var(--ink); width: 14px; height: 14px; left: -7px; top: -7px; }
-.sketch-label { position: absolute; left: 10px; top: -14px; white-space: nowrap; font-family: "Caveat", cursive; font-size: 1.25rem; font-weight: 600; color: var(--ink); text-shadow: 0 0 3px #fffdf8, 0 0 6px #fffdf8, 0 0 9px #fffdf8; }
+.sketch-label { position: absolute; left: 11px; top: -15px; white-space: nowrap; font-family: "Caveat", cursive; font-size: 1.2rem; font-weight: 600; line-height: 1.2; color: var(--ink); background: rgba(255, 253, 248, 0.92); padding: 0 7px; border-radius: 999px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18); }
+.fw-card-head { align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
 .fw-q { font-family: var(--display); font-size: 1.3rem; font-weight: 500; letter-spacing: -0.02em; padding: 0; }
 .dates-line { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); background: #fff; border-radius: 18px; padding: 10px 12px; }
 .dates-icon { font-size: 1.4rem; width: 40px; height: 40px; border-radius: 12px; background: var(--accent-soft); display: grid; place-items: center; flex: none; }
