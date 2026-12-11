@@ -1,0 +1,86 @@
+{
+ "search_metadata": {
+  "status": "Success",
+  "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=in&curr=INR&tfs=CBwQAhonEgoyMDI3LTAxLTIzagcIARIDREVMcgcIARIDR09JcgcIARIDR09YGicSCjIwMjctMDEtMjZqBwgBEgNHT0lqBwgBEgNHT1hyBwgBEgNERUxAAUgBcAGYAQE&tfu=EgIIAQ"
+ },
+ "best_flights": [
+  {
+   "price": 18676,
+   "type": "Round trip",
+   "flights": [
+    {
+     "airline": "IndiGo",
+     "departure_airport": {
+      "id": "DEL"
+     },
+     "arrival_airport": {
+      "id": "GOI"
+     }
+    }
+   ]
+  },
+  {
+   "price": 19348,
+   "type": "Round trip",
+   "flights": [
+    {
+     "airline": "Air India Express",
+     "departure_airport": {
+      "id": "DEL"
+     },
+     "arrival_airport": {
+      "id": "GOX"
+     }
+    }
+   ]
+  }
+ ],
+ "other_flights": [
+  {
+   "price": 18128,
+   "type": "Round trip",
+   "flights": [
+    {
+     "airline": "IndiGo",
+     "departure_airport": {
+      "id": "DEL"
+     },
+     "arrival_airport": {
+      "id": "AMD"
+     }
+    },
+    {
+     "airline": "IndiGo",
+     "departure_airport": {
+      "id": "AMD"
+     },
+     "arrival_airport": {
+      "id": "GOI"
+     }
+    }
+   ]
+  }
+ ],
+ "price_insights": {
+  "lowest_price": 18128,
+  "price_level": "high",
+  "typical_price_range": [
+   10500,
+   17000
+  ],
+  "price_history": [
+   [
+    1796754600,
+    18128
+   ],
+   [
+    1796841000,
+    18128
+   ],
+   [
+    1796927400,
+    18128
+   ]
+  ]
+ }
+}

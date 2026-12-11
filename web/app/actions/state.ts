@@ -7,6 +7,8 @@ export type FormState = {
   /** Submitted text values, echoed back so the form is not wiped on an error. */
   values?: Record<string, string>;
   saved?: boolean;
+  /** A short result to show after an admin action. */
+  message?: string;
 };
 
 export function textValues(form: FormData, omit: string[] = ["password", "next"]): Record<string, string> {

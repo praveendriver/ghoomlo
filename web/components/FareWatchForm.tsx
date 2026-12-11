@@ -4,6 +4,7 @@ import { useActionState, useEffect, useMemo, useRef, useState } from "react";
 import { fareWatchSignupAction } from "@/app/actions/fare-watch";
 import type { FormState } from "@/app/actions/state";
 import { DESTINATIONS, MAX_CUSTOM_DAYS, MAX_CUSTOM_WINDOWS, MAX_WISHLIST } from "@/lib/fare-watch";
+import { PILOT_CITIES } from "@/lib/fares/airports";
 import { nearestCity, pointFor } from "@/lib/places";
 import type { Point } from "@/lib/places";
 import { CITIES, SCHOOLS } from "@/lib/schools";
@@ -141,6 +142,13 @@ export function FareWatchForm({ today }: { today: string }) {
             : locating === "failed"
               ? "We couldn't get your location. Choose your city instead."
               : `We picked ${city}, the nearest city we cover. Change it if that's wrong.`}
+        </p>
+      )}
+
+      {city && !PILOT_CITIES.includes(city) && (
+        <p className="hint">
+          We&apos;re starting fare checks in {PILOT_CITIES.join(", ")}. Sign up anyway and we&apos;ll start watching fares from {city}{" "}
+          as soon as we can.
         </p>
       )}
 

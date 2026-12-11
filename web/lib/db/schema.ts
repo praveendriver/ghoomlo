@@ -163,8 +163,41 @@ export const fareAlerts = pgTable("fare_alerts", {
   seenOn: date("seen_on", { mode: "string" }).notNull(),
   source: text("source").notNull(),
   targetUrl: text("target_url").notNull(),
+  /** "ready" alerts can be emailed; "draft" ones were found by the fare check and wait for approval. */
+  status: text("status").notNull().default("ready"),
+  /** Why the fare check thought this fare was worth sending, in plain words. */
+  note: text("note"),
   createdAt,
 });
+
+/**
+ * One automated fare search and what it found. Every search counts against the
+ * monthly allowance, so failed ones are kept too.
+ */
+export const fareChecks = pgTable(
+  "fare_checks",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    origin: text("origin").notNull(),
+    destination: text("destination").notNull(),
+    departDate: date("depart_date", { mode: "string" }).notNull(),
+    returnDate: date("return_date", { mode: "string" }).notNull(),
+    windowLabel: text("window_label").notNull(),
+    status: text("status").$type<"ok" | "no-flights" | "error">().notNull(),
+    priceInr: integer("price_inr"),
+    airline: text("airline"),
+    stops: integer("stops"),
+    priceLevel: text("price_level"),
+    typicalLow: integer("typical_low"),
+    typicalHigh: integer("typical_high"),
+    history: jsonb("history").$type<[string, number][]>().notNull().default(sql`'[]'::jsonb`),
+    googleFlightsUrl: text("google_flights_url"),
+    error: text("error"),
+    source: text("source").notNull(),
+    checkedAt: timestamp("checked_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("fare_checks_route_idx").on(t.origin, t.destination, t.departDate, t.returnDate), index("fare_checks_checked_idx").on(t.checkedAt)],
+);
 
 export const fareAlertClicks = pgTable(
   "fare_alert_clicks",

@@ -33,3 +33,12 @@ services:
       # Needed to draft plans. Entered in the Render dashboard, never committed.
       - key: ANTHROPIC_API_KEY
         sync: false
+      # Fare checks: SerpApi key (free plan, 250 searches a month). Entered in the Render dashboard.
+      - key: SERPAPI_KEY
+        sync: false
+      # Searches the automatic check may use each month; the rest of the free plan is kept spare.
+      - key: FARE_MONTHLY_SEARCH_CAP
+        value: "200"
+      # Password the daily scheduler sends to /api/cron/fare-check. Render makes one up.
+      - key: CRON_SECRET
+        generateValue: true

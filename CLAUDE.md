@@ -31,6 +31,7 @@ What is the reason someone would come to Ghoomlo instead of a chatbot or YouTube
 - Never invent places, prices, hours, links, or coordinates. Label what is unverified or estimated.
 - Respect content and data rights: no scraping of price, booking or content providers, no rehosting creators' videos, provider terms for prices and maps.
 - Exception (founder's decision, 17 Nov 2026): schools' public pages may be fetched to find holiday calendars, politely. Obey robots.txt, identify the crawler, wait between requests, read only a few pages per school, never log in or get past a portal, and keep only the holiday dates with a link to where each came from. Dates found this way are unverified until checked.
+- Exception (founder's decision, 11 Dec 2026): for the fare-watch pilot, fares may come from Google Flights through SerpApi, a paid search-results service. Free plan only (250 searches a month; the automatic check uses at most 200), Bengaluru first. Store every result with when it was seen and the source "Google Flights (via SerpApi)", and say in each alert that the price may have changed. No other scraping of price or booking sites. Revisit when a licensed fare feed (e.g. Travelpayouts) is in place.
 - Collect the least personal data needed; travellers are stored as age groups only.
 
 ## Working conventions
