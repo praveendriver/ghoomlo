@@ -1,11 +1,6 @@
-# Render blueprint: one web service plus a Postgres database.
+# Render blueprint: one web service. The database is on Supabase (free plan);
+# Render's free database expired after 30 days (Dec 2026) and is no longer used.
 # Deploy: https://render.com/deploy?repo=https://github.com/praveendriver/ghoomlo/tree/claude/eager-sagan-hzq8ov
-databases:
-  - name: ghoomlo-db
-    plan: free
-    databaseName: ghoomlo
-    user: ghoomlo
-
 services:
   - type: web
     name: ghoomlo
@@ -20,10 +15,10 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"
+      # Supabase "Session pooler" connection string (Connect → Session pooler),
+      # with the database password filled in. Entered in the Render dashboard, never committed.
       - key: DATABASE_URL
-        fromDatabase:
-          name: ghoomlo-db
-          property: connectionString
+        sync: false
       # Microsoft Clarity project ID (public; it appears in the page source).
       - key: CLARITY_PROJECT_ID
         value: zeieo9j3r7

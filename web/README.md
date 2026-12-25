@@ -27,7 +27,9 @@ node --env-file=.env.local scripts/dev-sample-plan.mjs <trip-id>
 
 ## Deploy
 
-`render.yaml` at the repo root describes a Render web service and Postgres database. `npm run start:prod` applies migrations and then starts the server, so any Node host with a `DATABASE_URL` works the same way.
+`render.yaml` at the repo root describes the Render web service. The database is a Supabase project (free plan, a US West region near Render's Oregon servers): set `DATABASE_URL` in Render to its **Session pooler** connection string. The direct connection is IPv6-only, which Render cannot reach. `npm run start:prod` applies migrations and then starts the server, so any Node host with a `DATABASE_URL` works the same way.
+
+Supabase connections are always encrypted and checked against Supabase's root certificate (see `lib/db/pg-config.mjs`). For other hosts, `DATABASE_SSL=require` turns on a verified encrypted connection, and `DATABASE_SSL=no-verify` encrypts without checking the certificate (a last resort if verification fails).
 
 ## Checks
 
